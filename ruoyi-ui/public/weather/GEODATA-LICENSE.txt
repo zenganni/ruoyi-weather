@@ -1,0 +1,6 @@
+GeoNames cities15000 and admin1CodesASCII snapshot downloaded 2026-12-01
+https://download.geonames.org/export/dump/
+Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/
+City data (c) GeoNames contributors. Modified: compact fields, Chinese labels, aliases.
+Online reverse geocoding: Photon, OpenStreetMap contributors (ODbL).
+https://www.openstreetmap.org/copyright

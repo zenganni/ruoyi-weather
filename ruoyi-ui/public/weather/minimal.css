@@ -1,0 +1,33 @@
+:root,body{font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif}
+header{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;pointer-events:none;border-radius:0;gap:14px}
+header>*{pointer-events:auto}header .search-trigger{width:280px;max-width:42vw;justify-content:flex-start;height:44px;backdrop-filter:blur(24px) saturate(150%)}
+.header-tools{margin-left:auto;gap:9px}header .header-tools button{min-height:42px}
+.sky-only #scene,.sky-only #cityPlate,.sky-only #cityPhoto,.sky-only .city-story,.sky-only #openGuide,.sky-only #rotateScene,.sky-only #resetScene,.sky-only #zoomIn,.sky-only #zoomOut{display:none!important}
+.sky-only .city-hero{top:43%;width:max-content;max-width:88vw}
+.sky-only .city-title #cityName{font-size:clamp(38px,4vw,65px)}
+.sky-only .city-weather #temperature{font-size:clamp(64px,7vw,90px);font-weight:400}
+.sky-only .city-weather #heroWeatherIcon{font-size:40px}
+.sky-only .weather-line{padding:8px 17px;margin-top:15px}
+.sky-only .hero-meta{font-size:13px;gap:14px;margin-top:13px}
+.sky-only .hero-buttons{margin-top:18px}
+.sky-only .guide-section:first-child{display:none}
+.sky-only #skyOrb{right:8vw;top:10vh;width:260px;height:260px}
+.sky-only .scene-tools{top:auto;bottom:202px;transform:none}
+.sky-only .city-kicker{font-size:14px}
+@media(max-width:760px){
+ header{left:12px;right:12px;inset-inline:12px;gap:7px;top:12px}
+ header .search-trigger{max-width:none;width:42px;height:42px;justify-content:center;padding:9px;font-size:0}
+ .header-tools{gap:7px}header .header-tools button{min-height:40px}.header-tools #savedNav{display:inline-flex;width:40px;font-size:0!important;padding:7px;justify-content:center}.header-tools #savedNav::before{content:'☆';font-size:23px}.header-tools #savedNav span{display:none}
+ header .header-tools #locate{width:40px}.header-tools #openWeather{width:auto}
+ .sky-only .city-hero{top:42%;max-width:90vw}
+ .sky-only .city-title #cityName{font-size:clamp(32px,8vw,46px)}
+ .sky-only .city-weather #temperature{font-size:76px}
+ .sky-only .hero-meta{font-size:12px;flex-wrap:wrap;gap:5px 10px}
+ .sky-only #skyOrb{width:190px;height:190px;top:9vh;right:3vw}
+ .sky-only .weather-line{font-size:12px}
+}
+.sky-only #guideTab .guide-hero + .guide-section{display:none}
+@media(max-width:760px){header .search-trigger{width:116px;max-width:32vw;justify-content:flex-start;font-size:12px;padding:8px 11px;gap:6px;white-space:nowrap}}
+.sky-only .bottom-bar>span:first-child{visibility:hidden}
+
+.place-type{display:inline-block;margin-left:10px;font-size:11px;opacity:.65;padding:2px 7px;border:1px solid currentColor;border-radius:999px}.search-result small{white-space:normal;line-height:1.6}

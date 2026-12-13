@@ -1,0 +1,95 @@
+:root{--glass:rgba(247,249,249,.60);--glass-edge:rgba(255,255,255,.72);--glass-shadow:inset 0 1px 0 #ffffffc4,inset 0 -1px 0 #ffffff35,0 5px 24px #1c2b3614;--glass-ink:#233033}
+body[data-phase="night"]{--glass:rgba(234,239,242,.69);--glass-edge:rgba(255,255,255,.56)}
+header{top:12px;left:16px;right:16px;inset-inline:16px;width:auto;height:55px;border-radius:24px;padding:0 20px;border:1px solid var(--glass-edge);background:var(--glass);box-shadow:var(--glass-shadow);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%)}
+.brand-mark{border:0;background:#ffffff30;box-shadow:inset 0 1px #fff9;border-radius:50%}
+header .search-trigger,header .header-tools button,.hero-buttons button,#overview,.dock-head button,.scene-tools, .forecast-dock{background:var(--glass)!important;color:var(--glass-ink)!important;border:1px solid var(--glass-edge)!important;box-shadow:var(--glass-shadow);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+header .search-trigger,header .header-tools button,.hero-buttons button,#overview,.dock-head button{border-radius:100px;padding:9px 15px}
+header .header-tools button{font-size:13px}
+header button:hover,.hero-buttons button:hover,#overview:hover{background:#ffffffa6!important;transform:translateY(-1px)}
+.scene-tools{border-radius:24px;padding:8px 4px;gap:3px;right:16px}
+.scene-tools button{border-radius:50%;height:36px;width:36px}
+.scene-tools button:hover{background:#ffffff65}
+.forecast-dock{border-radius:26px;padding:12px 17px;bottom:25px}
+.dock-head button{padding:5px 11px;font-size:12px}.dock-head{margin-bottom:9px}
+#weekStrip button{border:0;border-radius:14px;padding:5px 0;gap:4px}#weekStrip button:first-child{background:#ffffff3b}
+#weekStrip button:hover{background:#ffffff80}
+.weather-line{border-radius:20px;background:#111c285e;backdrop-filter:blur(15px);padding:5px 13px}
+.city-hero::before{opacity:.65}
+#cityPlate{transform:scale(1.18);transform-origin:50% 52%}
+.city-story{bottom:163px;left:27px}
+#weatherSheet{top:12px;right:12px;bottom:12px;height:auto;border-radius:28px;border:1px solid var(--glass-edge);background:rgba(248,249,247,.86);backdrop-filter:blur(35px) saturate(140%);-webkit-backdrop-filter:blur(35px) saturate(140%);box-shadow:inset 0 1px 0 #fff,0 12px 55px #101d3240;overflow:hidden}
+.sheet-tabs{border:0;background:#485b4820;border-radius:24px;padding:4px;margin:0 20px}.sheet-tabs button{border-radius:20px;padding:9px}
+.sheet-tabs button.active{background:#ffffffad;color:#25372a;box-shadow:0 2px 6px #0001,inset 0 1px #fff}
+.sheet-head>button{border:1px solid #ffffff8a;background:#ffffff55;border-radius:50%;width:34px;height:34px}
+.sheet-content .glass,.landmark-item{background:#ffffff55;border-color:#ffffff9c;box-shadow:inset 0 1px #fff8;border-radius:18px}
+.landmark-item:hover,.landmark-item.selected{background:#ffffffbf;border-color:#ffffff}
+.dialog-head .round,.city-chips button,.solid{border-radius:22px}
+dialog#cityDialog{top:12px;bottom:12px;left:12px;height:calc(100dvh - 24px);border-radius:28px;border:1px solid #ffffffb3;background:rgba(247,249,246,.88);backdrop-filter:blur(30px)}
+#dayDialog{--day-surface:#f4f5f4;--day-text:#1d2226;--day-muted:#747c82;--day-grid:#868b942e;position:fixed;inset:5vh auto auto 50%;transform:translateX(-50%);margin:0;width:min(730px,calc(100vw - 28px));max-width:none;height:90dvh;max-height:none;border:1px solid #ffffff6e;border-radius:36px;padding:0 28px 28px;color:var(--day-text);background:rgba(245,247,248,.89);backdrop-filter:blur(35px) saturate(150%);-webkit-backdrop-filter:blur(35px) saturate(150%);box-shadow:inset 0 1px #fff8,0 20px 100px #0005;overflow:auto;scrollbar-width:thin;scrollbar-color:#8f969f66 transparent}
+body[data-phase="night"] #dayDialog{--day-surface:#202125;--day-text:#f5f5f6;--day-muted:#999ba2;--day-grid:#a3a7af3b;background:rgba(27,29,33,.94)}
+#dayDialog::backdrop{background:#1019277a;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.day-toolbar{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:46px 1fr 90px;align-items:center;gap:10px;min-height:82px;background:var(--day-surface);margin:0 -28px;padding:12px 28px;border-radius:35px 35px 0 0}
+.day-toolbar h2{font-size:20px;text-align:center;margin:0;font-weight:600;letter-spacing:.02em}
+.day-toolbar>button{border-radius:50%;background:#91949b32;border:1px solid #fff4;box-shadow:inset 0 1px #fff5;width:43px;height:43px;font-size:24px;display:grid;place-items:center;padding:0}
+#dayCity{font-size:13px;text-align:right;color:var(--day-muted)}
+#dayDates{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:15px 0 6px;scroll-snap-type:x proximity}
+#dayDates button{display:flex;flex:0 0 65px;flex-direction:column;align-items:center;gap:12px;background:none;padding:3px;border:0;scroll-snap-align:center;border-radius:30px;color:inherit}
+#dayDates button>span{font-size:14px;font-weight:600}
+#dayDates button>b{font-size:23px;font-weight:500;height:44px;width:44px;border-radius:50%;display:grid;place-items:center}
+#dayDates button.today>b{color:#23b7de}#dayDates button.selected>b{background:var(--day-text);color:var(--day-surface)}
+#dayTitle{text-align:center;font-weight:450;font-size:20px;padding:8px 0 22px;margin:0;border-bottom:1px solid var(--day-grid)}
+.day-summary{display:flex;align-items:center;gap:18px;padding:21px 0 16px}
+.day-summary strong{font-size:50px;line-height:1.05;font-weight:500;letter-spacing:-2px}.day-summary strong span{color:var(--day-muted);margin-left:3px}
+.day-summary p{font-size:16px;color:var(--day-muted);margin:9px 0 0;letter-spacing:.03em}
+.summary-icon{font-size:41px}.summary-condition{margin-left:auto;background:#91949b25;border:1px solid #fff2;border-radius:30px;padding:10px 19px;font-size:15px;white-space:nowrap}
+.day-graph{width:100%;overflow:hidden}.day-graph svg,.day-rain svg{width:100%;height:auto;display:block}
+#dayDialog svg text{font-family:inherit;fill:var(--day-muted);font-size:13px}
+#dayDialog svg .hour-icon{font-size:17px;fill:var(--day-text)}
+#dayDialog .chart-grid path{stroke:var(--day-grid);fill:none;stroke-width:1}
+#dayDialog .chart-grid .vertical{stroke-dasharray:3 4}
+#dayDialog .temp-curve{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#dayDialog svg circle{stroke:var(--day-surface);stroke-width:5;r:6px}
+#dayDialog .extreme{font-size:13px;font-weight:600;fill:var(--day-text)}
+.day-segment{display:flex;border-radius:30px;background:#7e81852b;padding:4px;margin-top:13px}
+.day-segment button{flex:1;padding:9px;border-radius:24px;font-size:16px;color:var(--day-text)}
+.day-segment button[aria-pressed="true"]{background:#999ba34f;box-shadow:0 1px 6px #0001,inset 0 1px #fff2;font-weight:600}
+.mode-note{color:var(--day-muted);font-size:14px;margin:13px 8px 27px}
+.day-rain{margin-top:10px}.day-rain h3,.day-hourly h3{font-size:23px;margin:0 0 6px;font-weight:600}.day-rain p{color:var(--day-muted);font-size:17px;margin:0 0 16px}.probability-bars{fill:#51b4dd}
+.day-hourly{margin-top:26px}.hour-scroll{display:flex;gap:8px;overflow-x:auto;margin-top:15px;padding-bottom:15px;scrollbar-width:thin}
+.hour-scroll>div{display:flex;flex:0 0 63px;flex-direction:column;align-items:center;gap:10px;padding:12px 6px;border-radius:15px;background:#999ba316}
+.hour-scroll>div>span:first-child,.hour-scroll small{font-size:12px;color:var(--day-muted)}
+.hour-scroll>div>span:nth-child(2){font-size:20px}.hour-scroll b{font-size:17px;font-weight:500}
+.day-source{font-size:12px;color:var(--day-muted);margin-top:14px;line-height:1.6}
+.day-empty{padding:70px 15px;text-align:center;color:var(--day-muted);font-size:16px;line-height:1.7}
+.day-empty.compact{padding:35px 15px}
+.day-retry{display:block;margin:0 auto;background:#888b9030;border-radius:24px;padding:10px 24px}
+@media(min-width:1600px){#cityPlate{transform:scale(1.26)}}
+@media(max-width:760px){
+ header{top:10px;left:10px;right:10px;inset-inline:10px;height:51px;border-radius:24px;padding:0 10px;gap:7px}
+ header .search-trigger{font-size:0;width:34px;padding:7px}header .search-trigger svg{width:17px}
+ header .header-tools button{padding:8px 10px;font-size:12px}header .header-tools #locate{font-size:0;padding:8px;gap:0}
+ .brand{font-size:15px}.brand-mark{width:22px;height:22px;font-size:19px}
+ #weatherSheet{top:8px;right:7px;bottom:8px;width:calc(100% - 14px);border-radius:30px}
+ .forecast-dock{bottom:27px;border-radius:24px;padding:10px 10px;width:calc(100% - 20px)}
+ #weekStrip button{border-radius:12px;padding:3px 0}.dock-head{margin-bottom:4px}
+ .city-story{bottom:165px;left:18px;max-width:78vw}.city-story h2{font-size:12px}.city-hero{top:24%}
+ .scene-tools{right:9px;border-radius:22px;padding:6px 2px}.scene-tools button{height:29px;width:29px}
+ .hero-buttons button{font-size:12px;padding:8px 13px}
+ .baked-view #cityPlate{top:5%;height:88%;width:190%;left:-45%;transform:scale(1.05);object-fit:cover;mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 87%,transparent)}
+ .focused-landmark .city-story{bottom:165px}
+ #dayDialog{inset:7dvh 0 0 0;transform:none;width:100%;height:93dvh;max-width:100%;border-radius:34px 34px 0 0;padding:0 19px 26px}
+ .day-toolbar{min-height:76px;padding:12px 19px;margin:0 -19px;grid-template-columns:41px 1fr 64px}
+ .day-toolbar h2{font-size:20px}.day-toolbar>button{width:39px;height:39px;font-size:23px}
+ #dayCity{font-size:12px}#dayDates{gap:7px;padding-top:14px}#dayDates button{flex-basis:48px;gap:10px}#dayDates button>b{font-size:23px;width:41px;height:41px}
+ #dayTitle{font-size:18px;padding:11px 0 20px}.day-summary{padding:21px 0 17px;gap:12px}.day-summary strong{font-size:44px}.summary-icon{font-size:32px}.summary-condition{font-size:13px;padding:9px 12px}
+ .day-segment button{font-size:15px}.day-rain h3,.day-hourly h3{font-size:22px}
+ #dayDialog svg text{font-size:15px}#dayDialog .extreme{font-size:15px}
+ #dayDialog svg .hour-icon{font-size:19px}
+}
+@media(prefers-reduced-transparency:reduce){header,.hero-buttons button,.forecast-dock,.scene-tools,#weatherSheet,dialog#cityDialog{background:var(--paper)!important}}
+#weatherSheet:not(.open){visibility:hidden;transform:translateX(calc(100% + 30px))}
+.day-glyph{width:1em;height:1.1em;display:inline-block;vertical-align:middle}
+#dayDialog .hour-icon{color:var(--day-text)}
+#dayDialog .hour-icon .day-glyph{width:20px;height:22px}
+#dayDialog .summary-icon .day-glyph{width:45px;height:49px}
+#dayDialog .hour-scroll .day-glyph{width:23px;height:25px}

@@ -1,0 +1,18 @@
+#skyCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#skyOrb{position:fixed;width:220px;height:220px;right:3.5vw;top:6vh;pointer-events:none;z-index:2;transition:opacity 1.5s}
+#scene{z-index:1}#cityPhoto{z-index:0}
+#cityPlate{z-index:1;mask-image:radial-gradient(ellipse at 50% 62%,#000 25%,#000f 44%,#000c 61%,transparent 82%)}
+.baked-view #cityPhoto{background-image:none!important;opacity:0;filter:none}
+.vignette,.software-scene .vignette{z-index:2;background:linear-gradient(to top,#0b172944,transparent 23%)}
+#weatherFX{z-index:2}
+body[data-phase="day"] .vignette{background:linear-gradient(to top,#243f4d18,transparent 23%)}
+body[data-phase="dawn"] #skyOrb,body[data-phase="dusk"] #skyOrb{top:31vh;right:2vw}
+#locationStatus{font-size:12px;line-height:1.6;max-width:90vw;color:inherit}
+.city-title #cityName{font-size:clamp(29px,3.4vw,50px);letter-spacing:.03em}
+@media(max-width:760px){
+ #skyOrb{width:145px;height:145px;top:7vh;right:-5px}
+ .baked-view #cityPlate{mask-image:radial-gradient(ellipse at 50% 57%,#000 30%,#000e 50%,transparent 80%)}
+ .city-title #cityName{font-size:clamp(27px,7vw,38px);letter-spacing:.02em}
+ #locationStatus{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#skyOrb{transition:none}}

@@ -1,0 +1,20 @@
+'use strict';
+// Ranking and offline fallback share the same GeoNames snapshot as the server.
+const Places=(()=>{
+ const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s·,，'’_-]/g,'').replace(/市$/,'');
+ const regionCN=new Intl.DisplayNames(['zh-CN'],{type:'region'}),regionEN=new Intl.DisplayNames(['en'],{type:'region'}),namesCache=new WeakMap();
+ const country=code=>{try{return regionCN.of(code)}catch{return code}};
+ const fromRow=r=>({id:r[0],name:r[1],aliases:r[2],latitude:r[3],longitude:r[4],country:country(r[5]),country_code:r[5],admin1:r[6],timezone:r[7],population:r[8],feature_code:r[9],source:'GeoNames'});
+ let pending;
+ function index(){return pending||(pending=fetch('places-index.json?v=8').then(r=>{if(!r.ok)throw Error('城市索引未安装');return r.json()}).then(j=>j.rows.map(fromRow)).catch(e=>{pending=null;throw e}))}
+ const capitals={云南:'昆明',福建:'福州',广东:'广州',浙江:'杭州',四川:'成都',湖南:'长沙',湖北:'武汉',江苏:'南京',安徽:'合肥',江西:'南昌',山东:'济南',山西:'太原',陕西:'西安',河南:'郑州',河北:'石家庄',辽宁:'沈阳',吉林:'长春',黑龙江:'哈尔滨',海南:'海口',贵州:'贵阳',甘肃:'兰州',青海:'西宁',广西:'南宁',宁夏:'银川',新疆:'乌鲁木齐',西藏:'拉萨',内蒙古:'呼和浩特'};
+ function kind(c){const f=c.feature_code||'';if(/^ADM1$/.test(f))return '省 / 州';if(/^ADM/.test(f)||(/(区|县)$/.test(c.name)&&c.country_code==='CN')||f==='PPLX')return '区县 / 城区';if(/^PPL[AC]/.test(f)||(/^PPL/.test(f)&&Number(c.population)>=15000&&!/[乡镇村]$/.test(c.name)))return '城市';if(f==='PPL'||f==='PPLL')return '乡镇 / 居民点';return '地点'}
+ function isRegion(c){return /^ADM1$/.test(c.feature_code||'')}
+ function score(c,query){const parts=String(query).split(/[,，]/).map(normal);const q=parts[0],qualifiers=parts.slice(1);const context=normal([c.country,c.country_code?regionEN.of(c.country_code.toUpperCase()):'',c.admin1,c.admin2,c.admin3,c.district].filter(Boolean).join(' '));if(qualifiers.some(x=>x&&!context.includes(x)))return -1;let names=namesCache.get(c);if(!names){names=[c.name,...(c.aliases||[])].map(normal);namesCache.set(c,names)}const districtQuery=/[区县]$/.test(q);const matchNames=districtQuery?names.map(n=>n.replace(/[区县]$/,'')):names;const target=districtQuery?q.replace(/[区县]$/,''):q;const exact=matchNames.includes(target),prefix=matchNames.some(n=>n.startsWith(target));let k=kind(c),s=exact?10000:prefix?5000:0;if(!s)return -1;s+=k==='城市'?2500:k==='区县 / 城区'?1400:k==='省 / 州'?1000:0;if(districtQuery)s+=k==='区县 / 城区'?6000:-3000;s+=Math.log10(1+Number(c.population||0))*80;if(c.country_code==='CN'&&/[\u3400-\u9fff]/.test(q))s+=300;return s}
+ function rank(items,q){const uniq=new Map();for(const c of items){if(!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude))continue;const key=String(c.id??[c.name,c.latitude,c.longitude].join(':'));const old=uniq.get(key);if(!old)uniq.set(key,c);else uniq.set(key,{...old,...c,aliases:[...new Set([...(old.aliases||[]),...(c.aliases||[])])]})}return [...uniq.values()].filter(c=>score(c,q)>=0).sort((a,b)=>score(b,q)-score(a,q)||String(a.name).localeCompare(String(b.name),'zh-CN')).slice(0,20)}
+ async function localSearch(q){const all=await index();const region=normal(q).replace(/省$/,'');if(capitals[region])return all.filter(c=>normal(c.name)===normal(capitals[region])&&c.country_code==='CN').map(c=>({...c,searchHint:region+'省会城市'}));return rank(all,q)}
+ const distance=(a,b)=>{const rad=Math.PI/180,dlat=(a.latitude-b.latitude)*rad,dlon=(a.longitude-b.longitude)*rad;return 6371*2*Math.asin(Math.min(1,Math.sqrt(Math.sin(dlat/2)**2+Math.cos(a.latitude*rad)*Math.cos(b.latitude*rad)*Math.sin(dlon/2)**2)))};
+ async function nearest(lat,lon){let best=null,km=Infinity;for(const c of await index()){const d=distance(c,{latitude:lat,longitude:lon});if(d<km){best=c;km=d}}if(km>40)return null;return {...best,source:'GeoNames-nearby',approximate:true,distanceKm:km,district:'',sublocality:''}}
+ function path(c){return [...new Set([c.country,c.country_code?regionEN.of(c.country_code.toUpperCase()):'',c.admin1,c.admin2,c.admin3,c.district].filter(x=>x&&x!==c.name))].join(' · ')}
+ return {normal,index,rank,localSearch,kind,isRegion,distance,nearest,path,fromRow};
+})();
